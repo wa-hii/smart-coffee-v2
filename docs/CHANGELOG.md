@@ -1,5 +1,27 @@
 # Catatan perubahan proyek
 
+## 29 November 2026 — Pemisahan empat alat: Pi RF500 dan AVR SVM30
+
+- Dua slot konfigurasi Pi dan dua slot embedded ATmega2560
+  dibedakan di `docs/FOUR_DEVICE_FIRMWARE_MATRIX.md`;
+  identitas fisik masing-masing belum ditetapkan.
+- Branch kerja standalone
+  `firmware/atmega2560-svm30` berasal dari backup
+  `7db96db0`; branch Pi `firmware/pi5-rf500`
+  dari snapshot terbaru `origin/wahyu`.
+- Paket SVM30 (header privat, manifest, HEX dan golden
+  replay) disalin ke checkout terpisah `D:\ENOSE\svm30`;
+  checksum seluruh salinan cocok. Git mengabaikan
+  header, HEX dan metadata model privat.
+- `scripts/verify_embedded_standalone_package.py` melakukan
+  pemeriksaan SHA256 dan build flags tanpa serial/flash.
+  Build PlatformIO AVR offline menghasilkan 50.006 B Flash,
+  4.189 B RAM global, HEX byte-identik dengan kandidat
+  historis yang pernah ter-flash ke COM5.
+- Tidak ada firmware/EEPROM/HMI perangkat fisik diubah.
+  Hasil ketepatan dua perangkat embedded dan dua perangkat
+  Pi harus dievaluasi terpisah.
+
 ## 11 November 2026 — Uji kedua L-TOR benar, origin/probability belum diimplementasikan
 
 - Pengujian fisik kedua untuk sampel L-TOR yang

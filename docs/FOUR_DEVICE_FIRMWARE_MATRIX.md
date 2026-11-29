@@ -1,0 +1,77 @@
+# Konfigurasi empat alat Smart Coffee E-Nose
+
+**Keputusan arsitektur (29 November 2026):** empat alat fisik dibagi
+menjadi **dua alat inferensi melalui Raspberry Pi 5** dan **dua alat
+inferensi langsung pada ATmega2560**. Profil firmware disimpan di
+**branch Git terpisah** agar keduanya tidak saling menimpa.
+
+| Slot alat | Jalur inferensi | Branch sumber | Keluaran |
+|---|---|---|---|
+| PI-01 | ATmega2560 + Raspberry Pi 5 | `firmware/pi5-rf500` | RF500 di Pi → Nextion |
+| PI-02 | ATmega2560 + Raspberry Pi 5 | `firmware/pi5-rf500` | RF500 di Pi → Nextion |
+| AVR-01 | ATmega2560 saja | `firmware/atmega2560-svm30` | SVM RBF embedded → Nextion |
+| AVR-02 | ATmega2560 saja | `firmware/atmega2560-svm30` | SVM RBF embedded → Nextion |
+
+**Slot PI/AVR di atas adalah penamaan konfigurasi, bukan identitas
+perangkat fisik yang telah dicocokkan.** Tuliskan nomor seri FT232RL,
+lokasi alat, MCU signature, model Nextion, PSU, dan hash firmware
+masing-masing alat sebelum deployment. COM Windows dan ttyUSB Linux
+bersifat dinamis; gunakan USB serial number sebagai identitas.
+
+## Cabang dan tanggung jawab
+
+- `firmware/pi5-rf500`: dibekukan pertama kali dari
+  `origin/wahyu` pada saat pemisahan; berisi host-side listener,
+  protokol RF30, model RF500 pada Pi, dan firmware ATmega yang
+  mengirimkan data ke host. **Bukan** profil inferensi embedded.
+- `firmware/atmega2560-svm30`: diturunkan langsung dari
+  `backup/atmega-svm30-standalone-20261112` pada commit
+  `7db96db0`. Firmware melakukan akuisisi 900 sampel,
+  mengekstraksi 30 fitur, dan menghitung SVM RBF 125 support
+  vector sepenuhnya pada ATmega. **Tidak perlu Raspberry Pi**.
+- `backup/atmega-svm30-standalone-20261112` adalah **cadangan historis**;
+  jangan dipakai sebagai tempat pengembangan atau dihapus.
+- `wahyu` tetap sebagai branch pengembangan/riset umum dan
+  **tidak di-checkout/reset** untuk mengubah profil perangkat.
+
+Kedua jalur memakai Nextion sebagai HMI tetapi mempunyai kontrak
+inferensi berbeda. Hindari merge otomatis perubahan host RF500
+ke firmware AVR standalone atau sebaliknya tanpa tes regresi.
+
+## Perbedaan operasional
+
+| Aspek | Raspberry Pi (2 unit) | Embedded AVR (2 unit) |
+|---|---|---|
+| Model | RF500 di Raspberry Pi | SVM RBF di ATmega2560 |
+| Sensor | 10 kanal ADC gas | 10 kanal ADC, 4 sensor dipakai model |
+| Jadwal | 30 × (25s purge + 5s collect) | 30 × (25s purge + 5s collect) |
+| Inferensi | Host Python | Firmware C++ / PROGMEM |
+| File CSV Take Data | Disimpan oleh listener Pi jika lengkap | Tidak disimpan dalam profil standalone |
+| Output roast | Light / Medium / Dark | Light / Medium / Dark |
+| Origin/confidence | Tidak boleh mengklaim jika belum tersedia | N/A |
+| Internet/Pi untuk prediksi | Butuh Pi aktif, bukan internet | Tidak dibutuhkan |
+
+**Model tidak boleh dianggap pasti akurat pada empat hardware
+berbeda.** Kalibrasi sensor, nilai baseline, pemanasan, aliran udara
+dan variasi karakteristik perangkat harus diuji per alat.
+EEPROM/kalibrasi masing-masing ATmega **jangan disalin silang**
+tanpa prosedur validasi. Sebelum flash: backup Flash + EEPROM,
+cek identitas FTDI yang dituju, validasi sensor serta keselamatan
+aktuator; flash memerlukan izin eksplisit terpisah.
+
+## Batas bukti
+
+- SVM embedded pernah ter-flash dan mengeluarkan prediksi di
+  Nextion **pada satu alat COM5**. Uji fisik L-TOR menghasilkan
+  DARK (salah), kemudian LIGHT (benar). Ini membuktikan jalur
+  inferensi berjalan, **bukan validasi akurasi/repeatability**,
+  dan tidak membuktikan dua alat AVR baru sudah di-deploy.
+- Perangkat lama COM3 / FT232RL A10KN6X9 pernah mengalami
+  USB disconnect berkala saat pergantian fase. Jangan
+  menganggap penggunaan firmware standalone memperbaiki
+  masalah tegangan, ground, atau driver valve fisik.
+- Penetapan dua serial USB untuk PI-01/PI-02 dan dua untuk
+  AVR-01/AVR-02 **belum diberikan operator**.
+
+Rujukan: `docs/EMBEDDED_SVM30_BUILD_AND_PRESERVATION.md` serta
+`docs/reports/2026-11-11_B6_LIGHT_TO_DARK_CLASSIFICATION_INCIDENT.md`.

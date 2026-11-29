@@ -1,5 +1,25 @@
 # Smart Coffee E-Nose v2
 
+## Profil khusus dua E-Nose embedded ATmega2560 (29 November 2026)
+
+Repository ini mempunyai **branch kerja khusus**
+`firmware/atmega2560-svm30`: inferensi SVM RBF langsung
+di ATmega2560 tanpa Raspberry Pi. Dua alat lain menggunakan
+`firmware/pi5-rf500` untuk model RF500 di Raspberry Pi.
+Pemetaan serial USB per alat harus diverifikasi onsite.
+
+Dokumentasi dan perintah kerja:
+`docs/FOUR_DEVICE_FIRMWARE_MATRIX.md` dan
+`docs/EMBEDDED_SVM30_BUILD_AND_PRESERVATION.md`.
+Model header dan HEX privat disimpan pada checkout
+`D:\ENOSE\svm30\private` (tidak dipush GitHub).
+
+**Status terbaru menggantikan catatan rencana di bawah:**
+SVM30 sudah pernah berhasil di-flash dan menghasilkan
+kelas roasting pada LCD Nextion COM5, dengan satu uji
+L-TOR benar dan satu salah. Model belum validasi produksi
+dan belum di-flash ke dua alat embedded yang baru ditetapkan.
+
 **Backup standalone SVM30 B4 (11 November 2026):**
 Profil opsional `scripts/platformio_svm30_standalone.ini`
 sekarang menghubungkan SensorArray ADS1115 → 900 sampel
