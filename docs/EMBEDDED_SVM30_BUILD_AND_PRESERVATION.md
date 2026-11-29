@@ -2,6 +2,13 @@
 
 **Branch:** `firmware/atmega2560-svm30`
 
+**Update 29 November:** firmware dengan hash HEX yang sama
+telah berhasil di-flash, diverifikasi ulang, dan dibuktikan
+mempertahankan EEPROM pada PCB **COM11 / A10KNJBLA**.
+Dokumen bukti: `docs/reports/2026-11-29_COM11_SVM30_STANDALONE_FLASH_VERIFIED.md`.
+Klaim lama bahwa belum ada perangkat lain yang di-flash
+harus dibaca sebagai status sebelum deployment COM11 ini.
+
 **Checkout terpisah lokal:** `D:\ENOSE\svm30`
 
 **Asal teruji:** backup `7db96db0`, commit implementasi

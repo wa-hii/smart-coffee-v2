@@ -1,5 +1,29 @@
 # Catatan perubahan proyek
 
+## 29 November 2026 — Flash SVM30 standalone COM11 berhasil
+
+- Firmware pada branch `firmware/atmega2560-svm30`
+  direbuild pada checkout `D:\ENOSE\svm30`:
+  50.006 byte Flash, 4.189 byte SRAM global,
+  SHA256 HEX identik dengan rilis SVM30 historis.
+- Windows COM11 FT232RL serial `A10KNJBLA` dan
+  ATmega2560 signature `0x1e9801` terverifikasi.
+- Receiver COM11 lama dihentikan saat idle dengan
+  folder incoming kosong; tidak dipasang kembali untuk
+  profil standalone tanpa host.
+- Backup dua kali 262.144 byte Flash dan 4.096 byte EEPROM;
+  738 byte akhir Flash fisik dipastikan FF lewat
+  terminal AVRDUDE sebelum direkonstruksi.
+- Flash SVM30 berhasil, verifikasi independen PASS,
+  hash EEPROM sebelum/sesudah identik. Skrip penjaga
+  `scripts/com11_svm30_guarded_deploy.py` ditambahkan.
+- Pasca-flash COM11 tetap terdeteksi; UART RX pasif 9 s
+  menerima 0 byte, sehingga verifikasi boot/HMI/sensor
+  dan AI Test 30 siklus secara fisik masih PENDING.
+- Tidak ada penulisan EEPROM, fuse, bootloader atau
+  perubahan HMI. Laporan pada
+  `docs/reports/2026-11-29_COM11_SVM30_STANDALONE_FLASH_VERIFIED.md`.
+
 ## 29 November 2026 — Pemisahan empat alat: Pi RF500 dan AVR SVM30
 
 - Dua slot konfigurasi Pi dan dua slot embedded ATmega2560

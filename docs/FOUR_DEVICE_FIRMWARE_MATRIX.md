@@ -18,6 +18,14 @@ lokasi alat, MCU signature, model Nextion, PSU, dan hash firmware
 masing-masing alat sebelum deployment. COM Windows dan ttyUSB Linux
 bersifat dinamis; gunakan USB serial number sebagai identitas.
 
+**Update 29 November 2026:** salah satu PCB embedded telah
+di-flash dan di-verify di **COM11 / FT232RL A10KNJBLA** dengan
+firmware SVM30 standalone (50.006 byte), backup Flash/EEPROM
+terverifikasi. Identitas ini **belum otomatis ditetapkan**
+sebagai slot AVR-01 atau AVR-02, dan pengujian fisik Nextion
+serta ADC pada PCB tersebut masih PENDING. Rincian di
+`docs/reports/2026-11-29_COM11_SVM30_STANDALONE_FLASH_VERIFIED.md`.
+
 ## Cabang dan tanggung jawab
 
 - `firmware/pi5-rf500`: dibekukan pertama kali dari
@@ -62,10 +70,12 @@ aktuator; flash memerlukan izin eksplisit terpisah.
 ## Batas bukti
 
 - SVM embedded pernah ter-flash dan mengeluarkan prediksi di
-  Nextion **pada satu alat COM5**. Uji fisik L-TOR menghasilkan
+  Nextion **pada satu alat COM5**, kemudian telah di-flash
+  serta diverifikasi pada PCB berbeda **COM11**.
+  Uji fisik COM5 L-TOR menghasilkan
   DARK (salah), kemudian LIGHT (benar). Ini membuktikan jalur
   inferensi berjalan, **bukan validasi akurasi/repeatability**,
-  dan tidak membuktikan dua alat AVR baru sudah di-deploy.
+  tetapi tidak membuktikan akurasi hasil fisik pada COM11.
 - Perangkat lama COM3 / FT232RL A10KN6X9 pernah mengalami
   USB disconnect berkala saat pergantian fase. Jangan
   menganggap penggunaan firmware standalone memperbaiki
