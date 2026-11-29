@@ -9,6 +9,13 @@ Dokumen bukti: `docs/reports/2026-11-29_COM11_SVM30_STANDALONE_FLASH_VERIFIED.md
 Klaim lama bahwa belum ada perangkat lain yang di-flash
 harus dibaca sebagai status sebelum deployment COM11 ini.
 
+**Update berikutnya 29 November:** PCB **COM3 / A10KN6X9A**
+juga berhasil build/flash/verify firmware SVM30 dengan
+checksum sama; backup Flash/EEPROM disimpan terpisah
+dan hash EEPROM sebelum/sesudah identik.
+Rincian:
+`docs/reports/2026-11-29_COM3_SVM30_STANDALONE_FLASH_VERIFIED.md`.
+
 **Checkout terpisah lokal:** `D:\ENOSE\svm30`
 
 **Asal teruji:** backup `7db96db0`, commit implementasi

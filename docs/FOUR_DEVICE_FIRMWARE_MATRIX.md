@@ -26,6 +26,17 @@ sebagai slot AVR-01 atau AVR-02, dan pengujian fisik Nextion
 serta ADC pada PCB tersebut masih PENDING. Rincian di
 `docs/reports/2026-11-29_COM11_SVM30_STANDALONE_FLASH_VERIFIED.md`.
 
+**Update kedua 29 November 2026:** PCB terpisah
+**COM3 / FT232RL A10KN6X9A** juga berhasil di-flash
+dengan image SVM30 embedded yang identik (50.006 byte),
+diverifikasi via readback dan EEPROM dipastikan tidak
+berubah. Dua perangkat fisik kini telah memiliki
+firmware embedded; slot AVR-01/AVR-02 masih menunggu
+pelabelan fisik dari operator. Kedua alat **belum
+terverifikasi AI Test E2E** pada sesi deployment ini.
+Laporan:
+`docs/reports/2026-11-29_COM3_SVM30_STANDALONE_FLASH_VERIFIED.md`.
+
 ## Cabang dan tanggung jawab
 
 - `firmware/pi5-rf500`: dibekukan pertama kali dari
@@ -80,6 +91,9 @@ aktuator; flash memerlukan izin eksplisit terpisah.
   USB disconnect berkala saat pergantian fase. Jangan
   menganggap penggunaan firmware standalone memperbaiki
   masalah tegangan, ground, atau driver valve fisik.
+  Setelah deployment standalone, jangan menghubungkan
+  COM3 ke Pi dan mengharapkan listener RF500 dapat
+  mengendalikan firmware tersebut tanpa reflash RF30.
 - Penetapan dua serial USB untuk PI-01/PI-02 dan dua untuk
   AVR-01/AVR-02 **belum diberikan operator**.
 

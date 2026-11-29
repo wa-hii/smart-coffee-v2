@@ -199,7 +199,7 @@ def backup(resume_dir: Path | None = None) -> None:
     (directory / "manifest.json").write_text(
         json.dumps(manifest, indent=2) + "\n", encoding="utf-8"
     )
-    print("COM11_BACKUP_DOUBLE_READ_PASS_FLASH_AND_EEPROM", flush=True)
+    print(f"{PORT}_BACKUP_DOUBLE_READ_PASS_FLASH_AND_EEPROM", flush=True)
     print(f"BACKUP_FLASH_SHA256={manifest['flash_sha256']}", flush=True)
     print(f"BACKUP_EEPROM_SHA256={manifest['eeprom_sha256']}", flush=True)
 
@@ -239,7 +239,7 @@ def flash(backup_dir: Path, approval: str) -> None:
     manifest_file.write_text(
         json.dumps(manifest, indent=2) + "\n", encoding="utf-8"
     )
-    print("COM11_SVM30_UPLOAD_VERIFY_PASS_EEPROM_PRESERVED", flush=True)
+    print(f"{PORT}_SVM30_UPLOAD_VERIFY_PASS_EEPROM_PRESERVED", flush=True)
 
 
 def main() -> None:

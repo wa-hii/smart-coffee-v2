@@ -1,5 +1,26 @@
 # Catatan perubahan proyek
 
+## 29 November 2026 — COM3 embedded SVM30 berhasil di-flash
+
+- Build ulang image standalone pada branch khusus:
+  50.006 byte Flash, 4.189 byte SRAM, SHA256 HEX
+  identik dengan build SVM30 COM11.
+- FT232RL COM3 `A10KN6X9A`, MCU signature
+  `0x1e9801` diverifikasi lewat bootloader.
+- Dua backup Flash+EEPROM COM3 read-only identik;
+  suffix Flash 738 byte terverifikasi FF dan
+  backup penuh 262.144 byte dikonstruksi sesuai bukti.
+- AVRDUDE Flash write PASS, Flash verify independen
+  PASS, EEPROM hash pasca-upload identik.
+- Guard khusus `scripts/com3_svm30_guarded_deploy.py`
+  menggunakan target, folder backup, dan izin terpisah
+  dari COM11 tanpa menyentuh firmware Raspberry Pi.
+- Hardware COM3 sebelumnya mengalami USB disconnect
+  saat peralihan aktuator. Tidak ada AI Test fisik
+  karena validasi daya/solenoid belum dilaksanakan.
+  Laporan:
+  `docs/reports/2026-11-29_COM3_SVM30_STANDALONE_FLASH_VERIFIED.md`.
+
 ## 29 November 2026 — Flash SVM30 standalone COM11 berhasil
 
 - Firmware pada branch `firmware/atmega2560-svm30`
