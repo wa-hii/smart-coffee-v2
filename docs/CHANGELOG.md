@@ -1,5 +1,19 @@
 # Catatan perubahan proyek
 
+## 30 November 2026 — COM3 SVM10 preflight/backup PASS, flash belum dilakukan
+
+- Target COM3 `A10KN6X9A` terverifikasi,
+  build kandidat SVM10 50.618 byte **SUCCESS**.
+- Backup Flash dan EEPROM COM3 double-read
+  dengan signature `0x1e9801` **PASS**.
+- Pemanggilan upload ditolak pemeriksaan
+  keselamatan konektor; tidak diulang melalui
+  jalur lain. Firmware SVM10 **belum di-flash**.
+- Status setelah pemeriksaan read-only tetap
+  backup-only; tidak ada Flash write/verify log.
+- Rincian:
+  `docs/reports/2026-11-30_COM3_SVM10_PREFLIGHT_BACKUP_FLASH_BLOCKED.md`.
+
 ## 30 November 2026 — Embedded SVM10 5 menit (kandidat riset)
 
 - Branch baru `firmware/atmega2560-svm10`
