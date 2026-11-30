@@ -35,6 +35,7 @@ APP_LIMIT = 253952
 FLASH_LENGTH = 262144
 EEPROM_LENGTH = 4096
 HEX_SHA = "6d6b45f0bfcfda0c14b9cd6de1e9a32479e92ab3ee1cccd8e69dce3d530eeba2"
+IMAGE_BYTES = 50006  # The 2026-11-11 standalone SVM30 image; override only for audited releases.
 HEADER_SHA = "3c4589bb6d5b95b8eb20892adfebc45728d28f7abe00041a90baF0893851426b".lower()
 APPROVAL = "I_APPROVE_COM11_A10KNJBLA_EMBEDDED_SVM30_FLASH"
 
@@ -77,7 +78,7 @@ def gate() -> None:
             base = int.from_bytes(payload, "big") << 4
         elif record_type not in (1, 3, 5):
             raise RuntimeError("UNKNOWN_INTEL_HEX_RECORD_TYPE")
-    if total != 50006:
+    if total != IMAGE_BYTES:
         raise RuntimeError(f"UNEXPECTED_SVM30_IMAGE_BYTES:{total}")
     print(f"PINNED_TARGET_PASS {PORT} {SERIAL} firmware_bytes={total}", flush=True)
 

@@ -1,5 +1,26 @@
 # Catatan perubahan proyek
 
+## 30 November 2026 — Firmware SVM30–Nextion V7 berhasil di-upload COM3
+
+- Port COM3 FT232RL `A10KN6X9A` terverifikasi; signature
+  ATmega2560 `0x1e9801`, boot firmware awal SVM30,
+  ADS1115 4/4 dan peringatan R0 belum dikalibrasi.
+- Firmware revisi V7 dibuild (50.500 byte Flash /
+  4.233 byte SRAM), SHA256 HEX
+  `73bc806f416e8902bb4e7f91a5f60b8ef44b295f5668f0e9566aa3e4d07c47d5`.
+- Backup baru COM3: Flash 262.144 byte, EEPROM
+  4.096 byte, dua kali baca identik; 738 byte
+  suffix FF dibuktikan lewat terminal AVRDUDE.
+- Flash write PASS, verifikasi independen PASS,
+  EEPROM hash sebelum/sesudah identik.
+- Reset DTR tanpa TX memperlihatkan
+  `FW_HELLO standalone-svm30-v7-20261130`
+  dan ADS1115 4/4 pada boot setelah flashing.
+- TFT belum di-upload, AI Test fisik tidak
+  dilakukan, kelistrikan solenoid belum terverifikasi.
+- Rincian:
+  `docs/reports/2026-11-30_COM3_SVM30_V7_FLASH_AND_BOOT_VERIFIED.md`.
+
 ## 30 November 2026 — Nextion V7 terintegrasi dengan SVM30 embedded
 
 - Verifikasi HMI V7 NX4827T043_011: 12 halaman,

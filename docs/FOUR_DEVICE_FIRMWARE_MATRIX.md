@@ -49,6 +49,16 @@ di-flash pada 29 November. Laporan:
 
 ## Cabang dan tanggung jawab
 
+**Pembaruan 30 November 2026:** COM3 / A10KN6X9A
+telah di-flash firmware **SVM30–V7 baru**
+dan lulus Flash verify, pemeriksaan EEPROM,
+boot `FW_HELLO` build ID V7 dan ADS1115 4/4.
+**COM11 masih menjalankan firmware SVM30 lama.**
+HMI/TFT V7 fisik belum di-upload, dan
+gangguan kelistrikan COM3 belum diperiksa
+secara langsung. Laporan:
+`docs/reports/2026-11-30_COM3_SVM30_V7_FLASH_AND_BOOT_VERIFIED.md`.
+
 - `firmware/pi5-rf500`: dibekukan pertama kali dari
   `origin/wahyu` pada saat pemisahan; berisi host-side listener,
   protokol RF30, model RF500 pada Pi, dan firmware ATmega yang
