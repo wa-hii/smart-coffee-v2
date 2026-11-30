@@ -2,6 +2,15 @@
 
 ## Profil khusus dua E-Nose embedded ATmega2560 (29 November 2026)
 
+**Rilis Nextion V7 (30 November 2026):** Integrasi
+grafik empat sensor dan status SVM30 di ATmega
+sudah dibuild dan diuji via simulator UART.
+Paket V7/HEX terpisah disimpan lokal
+di `private/nextion_v7_svm30_release_20261130`
+(tidak terunggah GitHub), **belum diflash ke
+COM3/COM11**. Dokumentasi:
+`docs/reports/2026-11-30_NEXTION_V7_SVM30_INTEGRATION_QA.md`.
+
 Repository ini mempunyai **branch kerja khusus**
 `firmware/atmega2560-svm30`: inferensi SVM RBF langsung
 di ATmega2560 tanpa Raspberry Pi. Dua alat lain menggunakan

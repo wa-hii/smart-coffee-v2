@@ -92,6 +92,25 @@ bool NextionTransport::tryProgress(const char *object, uint8_t percent) {
   return true;
 }
 
+bool NextionTransport::tryWaveformPoint(uint8_t componentId, uint8_t channel,
+                                       uint8_t point) {
+  // Worst case: "add 255,255,255" (15 bytes) plus 0xFF 0xFF 0xFF.
+  // Only enqueue a complete command while the UART FIFO has room; if the
+  // LCD is busy this sample may be dropped, but acquisition must not stall.
+  constexpr int kWorstCaseBytes = 18;
+  if (serial_.availableForWrite() < kWorstCaseBytes) {
+    return false;
+  }
+  serial_.print(F("add "));
+  serial_.print(componentId);
+  serial_.print(',');
+  serial_.print(channel);
+  serial_.print(',');
+  serial_.print(point);
+  terminator();
+  return true;
+}
+
 void NextionTransport::value(const char *object, int value) {
   if (object == nullptr) {
     return;

@@ -1,5 +1,33 @@
 # Catatan perubahan proyek
 
+## 30 November 2026 — Nextion V7 terintegrasi dengan SVM30 embedded
+
+- Verifikasi HMI V7 NX4827T043_011: 12 halaman,
+  22 event, waveform `pTestRun.s0` id10/4ch,
+  dan komponen hasil `pResult.tRoast`.
+- Keempat sensor fitur SVM30 (TGS822, TGS2602,
+  TGS816, MQ8) ditampilkan di grafik maksimal
+  satu titik/kanal/detik menggunakan TX non-blocking.
+- UI status dibagi delapan slot x 125 ms;
+  pembacaan 900 ADC asli dan inferensi SVM
+  tidak diubah; AI Test tetap 15 menit.
+- Label LOCAL MCU/SVM30 dan alert untuk menu
+  data, kalibrasi serta simpan; History RAM
+  kini mencatat empat prediksi terakhir.
+- Source-only QA, simulator UART native 4x900
+  titik sintetis dan replay V7 Editor PASS.
+  Build AVR SUCCESS: Flash 50.500 B,
+  SRAM global 4.233 B.
+- Build ID `standalone-svm30-v7-20261130`
+  dan HEX SHA256
+  `73bc806f416e8902bb4e7f91a5f60b8ef44b295f5668f0e9566aa3e4d07c47d5`.
+- Paket HMI/TFT/HEX + manifest SHA256
+  dipisahkan di folder private dan tidak
+  mengubah HMI sumber. **Tidak ada flash
+  ATmega atau upload TFT ke LCD fisik**.
+- Laporan QA:
+  `docs/reports/2026-11-30_NEXTION_V7_SVM30_INTEGRATION_QA.md`.
+
 ## 29 November 2026 — COM3 embedded SVM30 berhasil di-flash
 
 - Build ulang image standalone pada branch khusus:

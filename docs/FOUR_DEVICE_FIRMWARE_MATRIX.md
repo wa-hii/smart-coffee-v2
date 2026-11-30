@@ -37,6 +37,16 @@ terverifikasi AI Test E2E** pada sesi deployment ini.
 Laporan:
 `docs/reports/2026-11-29_COM3_SVM30_STANDALONE_FLASH_VERIFIED.md`.
 
+**Update 30 November 2026:** Integrasi Nextion V7 dan
+SVM30 standalone selesai pada level source/build dan QA
+simulasi. Paket .HMI/.tft/HEX baru tersimpan privat di
+`D:\ENOSE\svm30\private\nextion_v7_svm30_release_20261130`.
+**Belum ada flash firmware V7 revisi ke COM3/COM11
+atau upload TFT ke Nextion fisik.** Firmware pada
+kedua PCB tetap versi standalone yang berhasil
+di-flash pada 29 November. Laporan:
+`docs/reports/2026-11-30_NEXTION_V7_SVM30_INTEGRATION_QA.md`.
+
 ## Cabang dan tanggung jawab
 
 - `firmware/pi5-rf500`: dibekukan pertama kali dari

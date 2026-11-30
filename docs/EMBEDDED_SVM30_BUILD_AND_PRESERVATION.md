@@ -2,6 +2,13 @@
 
 **Branch:** `firmware/atmega2560-svm30`
 
+**Update 30 November:** firmware SVM30 dengan grafik
+4 sensor Nextion V7 selesai dibuild dan lulus QA
+simulasi. Rilis versi V7 **belum di-flash**
+ke kedua ATmega, dan tidak menggantikan
+HEX standalone historis. Lihat
+`docs/reports/2026-11-30_NEXTION_V7_SVM30_INTEGRATION_QA.md`.
+
 **Update 29 November:** firmware dengan hash HEX yang sama
 telah berhasil di-flash, diverifikasi ulang, dan dibuktikan
 mempertahankan EEPROM pada PCB **COM11 / A10KNJBLA**.

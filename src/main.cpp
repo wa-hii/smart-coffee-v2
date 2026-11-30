@@ -31,6 +31,7 @@
 #if SMART_COFFEE_STANDALONE_SVM30
 #include "embedded_svm30_features.h"
 #include "embedded_svm30_classifier.h"
+#include "nextion_v7_contract.h"
 #endif
 #include <Arduino.h>
 #include <Wire.h>
@@ -50,7 +51,7 @@
 // pada ACQ_START supaya host tetap dapat mengidentifikasi firmware saat
 // FW_HELLO boot tidak tertangkap karena pembukaan port USB/DTR.
 #if SMART_COFFEE_STANDALONE_SVM30
-#define SMART_COFFEE_BUILD_ID "standalone-svm30-bench-20261111"
+#define SMART_COFFEE_BUILD_ID "standalone-svm30-v7-20261130"
 #else
 #define SMART_COFFEE_BUILD_ID "take30-ai30-rfhost-20261110"
 #endif
@@ -202,6 +203,11 @@ uint32_t nextionBootMs = 0;
 char nextionPageName[16] = "pSplash";
 uint8_t nextionSensorIndex = 0;
 uint8_t nextionRunUiSlot = 0;
+#if SMART_COFFEE_STANDALONE_SVM30
+uint8_t nextionAiUiSlot = 0;
+uint8_t nextionAiWavePoints[NextionV7::kWaveformChannels] = {};
+uint8_t nextionAiWavePendingMask = 0;
+#endif
 uint8_t roastSelection = 0;
 uint8_t originSelection = 0;
 // Baseline akuisisi aktif dimulai dari B32. NEXT/BATCH +/- tetap dapat
@@ -386,6 +392,8 @@ void startAcquisition(AcquisitionMode mode) {
   inference.reset();
 #if SMART_COFFEE_STANDALONE_SVM30
   svm30Capture.reset();
+  nextionAiWavePendingMask = 0;
+  nextionAiUiSlot = 0;
 #endif
   if (mode == AcquisitionMode::AI_TEST) {
     ++aiRf30SessionSequence;
@@ -462,6 +470,7 @@ void stopAcquisition() {
 #if SMART_COFFEE_STANDALONE_SVM30
   svm30Capture.reset();
   aiRf30Roast = AiRf30Return::Roast::NONE;
+  nextionAiWavePendingMask = 0;
 #endif
   aiRf30Pending = false;
   aiRf30SessionToken = 0;
@@ -604,6 +613,10 @@ void processAcquisitionState() {
           Serial.println(F("{\"event\":\"AI_RESULT_UNAVAILABLE\",\"reason\":\"release_gate_disabled\"}"));
 #endif
 #else
+          char history[UI_HISTORY_TEXT_CAPACITY] = {};
+          snprintf(history, sizeof(history), "T-%04u SVM30 %s", testSequence,
+                   AiRf30Return::label(aiRf30Roast));
+          addUiHistory(history);  // RAM only, never a CSV or EEPROM write.
           ++testSequence;
 #endif
         } else {
@@ -722,6 +735,12 @@ void showNextionPage(const char *pageName) {
   } else if (strcmp(pageName, "pSettings") == 0) {
     updateNextionSettingsPage();
   } else if (strcmp(pageName, "pTestRun") == 0) {
+#if SMART_COFFEE_STANDALONE_SVM30
+    nextionAiWavePendingMask = 0;
+    nextionAiUiSlot = 0;
+    // V7 waveform s0 has four independent channels (id 10, page 6).
+    nextion.command("cle 10,255"); // Nextion cle id,255 clears all channels.
+#endif
     updateNextionTestRunPage();
   } else if (strcmp(pageName, "pCal") == 0) {
     updateNextionCalibrationPage();
@@ -782,7 +801,7 @@ void updateNextionTestPage() {
   snprintf(testId, sizeof(testId), "AUTO - T%04u", testSequence);
   nextion.text("tTestId", testId);
 #if SMART_COFFEE_STANDALONE_SVM30
-  nextion.text("tMode", "SVM30 BENCH");
+  nextion.text("tMode", "SVM30 LOCAL");
 #else
   nextion.text("tMode", "AI NOT VALIDATED");
 #endif
@@ -825,7 +844,7 @@ void updateNextionTestRunPage() {
   snprintf(testId, sizeof(testId), "TEST T-%04u", testSequence);
   nextion.text("tTestId", testId);
 #if SMART_COFFEE_STANDALONE_SVM30
-  nextion.text("tPi", "LOCAL MCU");
+  nextion.text("tPi", "SVM30"); // 62px badge in V7 pTestRun.
 #else
   nextion.text("tPi", "AI N/A");
 #endif
@@ -874,6 +893,48 @@ void updateNextionTestRunStatus() {
                               : static_cast<uint8_t>(
                                     (doneSeconds * 100UL) / totalSeconds);
 
+#if SMART_COFFEE_STANDALONE_SVM30
+  // 125ms UI slots: one short, non-blocking LCD command per slot.
+  // Four slots send the four SVM model sensors, the rest update status.
+  // The newest ADC points are cached in adsCallback(), never transmitted
+  // from the 1Hz ADC callback that feeds the SVM accumulator.
+  const uint8_t slot = nextionAiUiSlot;
+  nextionAiUiSlot = (nextionAiUiSlot + 1) % NextionV7::kStatusSlots;
+  switch (slot) {
+  case 0:
+  case 1:
+  case 2:
+  case 3: {
+    const uint8_t bit = static_cast<uint8_t>(1u << slot);
+    if ((nextionAiWavePendingMask & bit) != 0 &&
+        (acqState == AcqState::PURGING || acqState == AcqState::COLLECTING) &&
+        nextion.tryWaveformPoint(NextionV7::kTestRunWaveformComponent,
+                                 slot, nextionAiWavePoints[slot])) {
+      nextionAiWavePendingMask &= static_cast<uint8_t>(~bit);
+    }
+    break;
+  }
+  case 4:
+    nextion.tryProgress("jAI", percent);
+    break;
+  case 5:
+    nextion.tryText("tStep1", acqState == AcqState::PAUSED ? "PAUSED" :
+        effectiveState == AcqState::PURGING ? "RUNNING" : "DONE");
+    break;
+  case 6:
+    nextion.tryText("tStep2", acqState == AcqState::PAUSED ? "PAUSED" :
+        effectiveState == AcqState::COLLECTING ? "RUNNING" : "WAIT");
+    break;
+  case 7: {
+    char eta[28] = {};
+    snprintf(eta, sizeof(eta), "EST. REMAINING %02lu:%02lu",
+             static_cast<unsigned long>(remaining / 60UL),
+             static_cast<unsigned long>(remaining % 60UL));
+    nextion.tryText("tEta", eta);
+    break;
+  }
+  }
+#else
   nextion.progress("jAI", percent);
   if (acqState == AcqState::PAUSED) {
     nextion.text("tStep1", "PAUSED");
@@ -893,6 +954,7 @@ void updateNextionTestRunStatus() {
            static_cast<unsigned long>(remaining / 60UL),
            static_cast<unsigned long>(remaining % 60UL));
   nextion.text("tEta", eta);
+#endif
 }
 
 void updateNextionCalibrationPage() {
@@ -1080,12 +1142,14 @@ void updateNextionInferenceResult() {
   }
 
   nextion.text("tRoast", resultReady ? displayLabel : "N/A");
+#if !SMART_COFFEE_STANDALONE_SVM30
   nextion.text("tRConf", "N/A");
   nextion.text("tOrigin", "N/A");
   nextion.text("tOConf", "N/A");
   nextion.progress("jLight", 0);
   nextion.progress("jMedium", 0);
   nextion.progress("jDark", 0);
+#endif
 }
 
 void restoreNextionPageAfterBoot() {
@@ -1131,11 +1195,20 @@ void handleNextionEvent(const char *event) {
     Serial.println(F("{\"event\":\"UI_NAV_BUSY_REJECTED\",\"reason\":\"baseline_active\"}"));
     return;
   } else if (strcmp(event, "EVT:TAKE_OPEN") == 0) {
+#if SMART_COFFEE_STANDALONE_SVM30
+    if (acqState == AcqState::IDLE) {
+      sendNextionAlert("Take Data nonaktif", "SVM30 hanya AI Test",
+                       "Gunakan START AI TEST");
+    } else {
+      Serial.println(F("{\"event\":\"UI_NAV_BUSY_REJECTED\"}"));
+    }
+#else
     if (acqState == AcqState::IDLE) {
       showNextionPage("pTake");
     } else {
       Serial.println(F("{\"event\":\"UI_NAV_BUSY_REJECTED\"}"));
     }
+#endif
   } else if (strcmp(event, "EVT:TEST_START") == 0) {
     if (acqState == AcqState::IDLE) {
       showNextionPage("pTest");
@@ -1223,8 +1296,12 @@ void handleNextionEvent(const char *event) {
     showNextionPage("pTake");
   } else if (strcmp(event, "EVT:CAL_START") == 0) {
 #if SMART_COFFEE_STANDALONE_SVM30
-    sendNextionAlert("Record nonaktif", "Tidak ada penyimpanan data",
-                     "Gunakan START AI TEST");
+    if (acqState == AcqState::IDLE) {
+      sendNextionAlert("Record nonaktif", "Tidak ada penyimpanan data",
+                       "Gunakan START AI TEST");
+    } else {
+      Serial.println(F("{\"event\":\"UI_NAV_BUSY_REJECTED\"}"));
+    }
 #else
     if (strcmp(nextionPageName, "pCal") != 0) {
       if (acqState == AcqState::IDLE) {
@@ -1336,6 +1413,13 @@ void uiCallback() {
        acqState == AcqState::PAUSED)) {
     updateNextionRunStatus();
   }
+#if SMART_COFFEE_STANDALONE_SVM30
+  if (acqMode == AcquisitionMode::AI_TEST &&
+      (acqState == AcqState::PURGING || acqState == AcqState::COLLECTING ||
+       acqState == AcqState::PAUSED)) {
+    updateNextionTestRunStatus();
+  }
+#endif
 }
 
 void expireAiRf30Reply() {
@@ -1551,6 +1635,17 @@ void adsCallback() {
                          "Cancel dan ulangi");
         return;
       }
+      // Cache only four visualization values; SVM receives raw ADC above.
+      // Each of the four channels sends at most one point per second.
+      if (strcmp(nextionPageName, "pTestRun") == 0) {
+        for (uint8_t channel = 0;
+             channel < NextionV7::kWaveformChannels; ++channel) {
+          nextionAiWavePoints[channel] = NextionV7::waveformPoint(
+              sensors.getAdc(NextionV7::kWaveformSensorIndices[channel]));
+        }
+        nextionAiWavePendingMask = static_cast<uint8_t>(
+            (1u << NextionV7::kWaveformChannels) - 1u);
+      }
     }
 #else
     if (acqState == AcqState::COLLECTING) {
@@ -1563,6 +1658,8 @@ void adsCallback() {
   // State changes run on absolute deadlines in loop(), not AFTER an ADC
   // sample. LCD refresh runs separately on best-effort 125ms slots.
   if (acqMode == AcquisitionMode::AI_TEST) {
+#if !SMART_COFFEE_STANDALONE_SVM30
     updateNextionTestRunStatus();
+#endif
   }
 }

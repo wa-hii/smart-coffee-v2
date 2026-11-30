@@ -20,6 +20,9 @@ public:
   // Best-effort UI; sensor acquisition never waits for LCD serial delivery.
   bool tryText(const char *object, const char *value);
   bool tryProgress(const char *object, uint8_t percent);
+  // Nextion waveform: add <component-id>,<channel>,<0..255>.
+  // Never block an ADC callback waiting for the 9600-baud LCD UART.
+  bool tryWaveformPoint(uint8_t componentId, uint8_t channel, uint8_t point);
   void value(const char *object, int value);
   void progress(const char *object, uint8_t percent);
   void touch(const char *object, bool enabled);
