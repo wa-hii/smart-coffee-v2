@@ -8,7 +8,8 @@
 // Alur akuisisi aktif per sampel:
 //   PURGING (valve OFF/udara bersih, 25 s)
 //     → COLLECTING (valve ON/aroma kopi, 5 s)
-//     → Take Data dan AI Test sama-sama 30 siklus (900 ADC samples)
+//     → Take Data tetap 30 siklus (15 menit)
+//     → AI Test 30 siklus historical; 10 siklus only in opt-in SVM10 build
 //   Setelah mode AI_TEST selesai → default firmware: N/A.
 //   Standalone bench profile: 30-feature SVM entirely on ATmega2560.
 //
@@ -42,8 +43,12 @@
 // ─────────────────────────────────────────────────────
 #define ACQ_COLLECTION_SECONDS 5 // durasi menghirup aroma kopi (detik)
 #define ACQ_PURGE_SECONDS 25     // durasi purging ke udara bebas (detik)
-#define ACQ_DATA_REPETITIONS 30  // Nextion Take Data
-#define ACQ_AI_REPETITIONS ACQ_DATA_REPETITIONS // AI Test identik dengan Take Data
+#define ACQ_DATA_REPETITIONS 30  // Take Data stays 15 minutes.
+#if SMART_COFFEE_STANDALONE_SVM30
+#define ACQ_AI_REPETITIONS EMBEDDED_SVM_CYCLES
+#else
+#define ACQ_AI_REPETITIONS ACQ_DATA_REPETITIONS
+#endif
 #define ACQ_REPETITIONS (acqMode == AcquisitionMode::LABELED_DATA ? ACQ_DATA_REPETITIONS : ACQ_AI_REPETITIONS)
 #define BASELINE_SAMPLES 60      // 60 samples, 1 Hz, clean-air ADC reference
 
@@ -51,7 +56,11 @@
 // pada ACQ_START supaya host tetap dapat mengidentifikasi firmware saat
 // FW_HELLO boot tidak tertangkap karena pembukaan port USB/DTR.
 #if SMART_COFFEE_STANDALONE_SVM30
+#if EMBEDDED_SVM_CYCLES == 10
+#define SMART_COFFEE_BUILD_ID "standalone-svm10-v7-candidate-20261130"
+#else
 #define SMART_COFFEE_BUILD_ID "standalone-svm30-v7-20261130"
+#endif
 #else
 #define SMART_COFFEE_BUILD_ID "take30-ai30-rfhost-20261110"
 #endif
@@ -75,6 +84,9 @@
 #define ENABLE_PI_RF30_RETURN 0
 #endif
 #if SMART_COFFEE_STANDALONE_SVM30
+#if ACQ_AI_REPETITIONS != EMBEDDED_SVM_CYCLES
+#error "Acquisition duration must match embedded SVM feature extractor"
+#endif
 #if !defined(ENABLE_AVR_SVM30) || !ENABLE_AVR_SVM30
 #error "Standalone profile requires embedded SVM30 classifier enabled"
 #endif
@@ -614,8 +626,13 @@ void processAcquisitionState() {
 #endif
 #else
           char history[UI_HISTORY_TEXT_CAPACITY] = {};
+#if EMBEDDED_SVM_CYCLES == 10
+          snprintf(history, sizeof(history), "T-%04u SVM10 %s", testSequence,
+                   AiRf30Return::label(aiRf30Roast));
+#else
           snprintf(history, sizeof(history), "T-%04u SVM30 %s", testSequence,
                    AiRf30Return::label(aiRf30Roast));
+#endif
           addUiHistory(history);  // RAM only, never a CSV or EEPROM write.
           ++testSequence;
 #endif
@@ -801,7 +818,11 @@ void updateNextionTestPage() {
   snprintf(testId, sizeof(testId), "AUTO - T%04u", testSequence);
   nextion.text("tTestId", testId);
 #if SMART_COFFEE_STANDALONE_SVM30
+#if EMBEDDED_SVM_CYCLES == 10
+  nextion.text("tMode", "SVM10 LOCAL");
+#else
   nextion.text("tMode", "SVM30 LOCAL");
+#endif
 #else
   nextion.text("tMode", "AI NOT VALIDATED");
 #endif
@@ -833,7 +854,11 @@ void updateNextionSettingsPage() {
   nextion.text("tLang", "EN / ID");
   nextion.text("tDevId", "ATMEGA2560");
 #if SMART_COFFEE_STANDALONE_SVM30
+#if EMBEDDED_SVM_CYCLES == 10
+  nextion.text("tFw", "SVM10-LOCAL");
+#else
   nextion.text("tFw", "SVM30-LOCAL");
+#endif
 #else
   nextion.text("tFw", "DATA30-AI30");
 #endif
@@ -844,7 +869,11 @@ void updateNextionTestRunPage() {
   snprintf(testId, sizeof(testId), "TEST T-%04u", testSequence);
   nextion.text("tTestId", testId);
 #if SMART_COFFEE_STANDALONE_SVM30
+#if EMBEDDED_SVM_CYCLES == 10
+  nextion.text("tPi", "SVM10");
+#else
   nextion.text("tPi", "SVM30"); // 62px badge in V7 pTestRun.
+#endif
 #else
   nextion.text("tPi", "AI N/A");
 #endif
@@ -853,7 +882,12 @@ void updateNextionTestRunPage() {
   nextion.text("tStep2", "WAIT");
   nextion.text("tStep3", "WAIT");
   nextion.text("tStep4", "N/A");
-  nextion.text("tEta", "EST. REMAINING 15:00");
+  char eta[28] = {};
+  const uint16_t seconds = ACQ_AI_REPETITIONS *
+      (ACQ_PURGE_SECONDS + ACQ_COLLECTION_SECONDS);
+  snprintf(eta, sizeof(eta), "EST. REMAINING %02u:%02u",
+           seconds / 60, seconds % 60);
+  nextion.text("tEta", eta);
 }
 
 void updateNextionTestRunStatus() {

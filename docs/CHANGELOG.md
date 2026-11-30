@@ -1,5 +1,30 @@
 # Catatan perubahan proyek
 
+## 30 November 2026 — Embedded SVM10 5 menit (kandidat riset)
+
+- Branch baru `firmware/atmega2560-svm10`
+  dari `firmware/atmega2560-svm30`.
+- Fitur SVM tetap 30 dimensi, AI Test
+  10 siklus/300 sampel/300 detik, Take Data
+  30 siklus/900 sampel/15 menit tidak berubah.
+- Nextion V7 tMode/tFw/tPi disesuaikan
+  SVM10 dan ETA awal 05:00.
+- PlatformIO build SVM10 50.618 B Flash,
+  4.237 B global SRAM: SUCCESS.
+- Native QA memverifikasi 10 dan 30 siklus
+  serta menolak tujuh jenis input malformed.
+- Audit 199 rekaman hash-pinned menunjukkan
+  23/199 prediksi berbeda ketika 30 siklus
+  dipotong ke 10; balanced accuracy
+  historis 79,19% menjadi 75,84%.
+- Model 10 siklus benar-benar retrained
+  pada a+b 133 dan dievaluasi pada c 66,
+  balanced accuracy c 43,23%: **DITOLAK**.
+- Kandidat memakai parameter SVM30 lama
+  dan **belum layak di-flash/produksi**.
+- Tidak ada MCU atau TFT fisik diubah.
+- Rincian:
+  `docs/reports/2026-11-30_SVM10_FIVE_MINUTE_CANDIDATE_EVALUATION.md`.
 ## 30 November 2026 — Firmware SVM30–Nextion V7 berhasil di-upload COM3
 
 - Port COM3 FT232RL `A10KN6X9A` terverifikasi; signature

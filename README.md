@@ -1,5 +1,25 @@
 # Smart Coffee E-Nose v2
 
+## Kandidat Embedded AI Test 10 Siklus / 5 Menit (30 November 2026)
+
+Branch `firmware/atmega2560-svm10` menyediakan
+firmware SVM standalone 10 siklus dengan 30
+fitur tetap, sementara branch produksi/riset
+sebelumnya `firmware/atmega2560-svm30` tetap
+menyimpan versi 30 siklus. Take Data tetap
+30 siklus pada kontrak umum.
+
+**Status: kandidat riset, build dan native
+QA PASS, BELUM di-flash.** Parameter SVM
+yang dipakai profil kandidat masih hasil
+training 30 siklus: pemotongan durasi
+belum terbukti aman untuk prediksi Medium.
+Eksperimen retraining khusus 10 siklus
+memberikan balanced accuracy holdout
+hanya 43,23% dan **tidak diadopsi**.
+Lihat
+`docs/reports/2026-11-30_SVM10_FIVE_MINUTE_CANDIDATE_EVALUATION.md`.
+
 ## Profil khusus dua E-Nose embedded ATmega2560 (29 November 2026)
 
 **Rilis Nextion V7 (30 November 2026):** Integrasi

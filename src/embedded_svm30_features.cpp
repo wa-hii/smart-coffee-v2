@@ -167,8 +167,8 @@ bool Features::copyFeatures(float out[kNumFeatures]) const {
     if (i == 28) {
       out[i] = static_cast<float>(global816Max_ - global816Min_);
     } else {
-      if (featureStats_[i].n != 30) return false;
-      // The original helper's *_std is population std of 30 cycle metrics.
+      if (featureStats_[i].n != kCycles) return false;
+      // Population std of kCycles metrics, not sample std.
       switch (i) {
       case 18: case 20: case 21: case 23: case 29:
         out[i] = featureStats_[i].stdPopulation();
