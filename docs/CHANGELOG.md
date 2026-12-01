@@ -1,5 +1,30 @@
 # Catatan perubahan proyek
 
+## 1 Desember 2026 — perbandingan 12 kandidat classifier E-Nose
+
+- Screening 10 siklus / 5 menit, 24 fitur dari
+  TGS822/TGS2602/TGS816 tanpa MQ8, data lama
+  A+B 156 serta **20 kelompok unik** dari 23
+  rekaman MING ZIP.
+- Validasi 9 fold **LeaveOneGroupOut(origin)**;
+  ketika MING diuji, seluruh ZIP MING ditahan.
+- Extra Trees (48 depth4): balanced accuracy
+  **67,32%**, macro F1 **67,41%**, accuracy
+  **67,95%**.
+- SVM RBF (C=0,3 gamma=0,03): balanced accuracy
+  **65,84%**, macro F1 **66,11%**, accuracy
+  **66,67%**.
+- Selisih hanya 2 prediksi benar dari
+  156 evaluasi out-of-origin. Medium
+  tetap lemah (recall 55,56% Extra Trees).
+- 72 cohort C lama **tidak diperiksa** dalam
+  pemilihan dan scoring ini.
+- Model kandidat/manifest privat, tidak ada
+  pengubahan firmware COM3, raw CSV, atau
+  karantina.
+- Laporan:
+  `docs/reports/2026-12-01_ALTERNATIVE_CLASSIFIERS_FOR_COFFEE_ENOSE.md`.
+
 ## 1 Desember 2026 — sumber training tambahan ZIP MING 25–26 Nov
 
 - Audit menyeluruh file unggahan `data 20261127cek.zip`
