@@ -1,5 +1,24 @@
 # Catatan perubahan proyek
 
+## 1 Desember 2026 — audit diagnostik sumber kegagalan SVM10
+
+- Audit hasil salah prediksi per file, origin,
+  label, dan kandidat drift MQ8.
+- D-TEM 13/13, M-GRB 10/11,
+  M-CAT 7/7, M-MUK 6/6 salah pada evaluasi C.
+- 23/25 file fitur ekstrem paling menonjol
+  pada MQ8; sensor rusak belum terbukti.
+- Simulasi *train-only* penghapusan D-TEM
+  menunjukkan efek macro-F1 kecil,
+  sedangkan menghapus semua 11 file hasil
+  relabel justru menurunkan macro-F1 CV.
+- Tidak ada penghapusan dataset, promosi
+  parameter model ke firmware, atau flash COM3.
+  Simulasi CV melakukan fitting sementara
+  hanya pada data training.
+- Rincian:
+  `docs/reports/2026-12-01_SVM10_FAILURE_SOURCES_MQ8_AND_TEM.md`.
+
 ## 1 Desember 2026 — retraining SVM10 pada dataset terbaru
 
 - Audit read-only 232 file kept setelah relabel
