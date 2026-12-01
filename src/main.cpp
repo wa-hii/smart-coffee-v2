@@ -57,7 +57,11 @@
 // FW_HELLO boot tidak tertangkap karena pembukaan port USB/DTR.
 #if SMART_COFFEE_STANDALONE_SVM30
 #if EMBEDDED_SVM_CYCLES == 10
+#if defined(SMART_COFFEE_SVM10_MQ8_RETRAINED) && SMART_COFFEE_SVM10_MQ8_RETRAINED
+#define SMART_COFFEE_BUILD_ID "standalone-svm10-mq8-exp-20261201"
+#else
 #define SMART_COFFEE_BUILD_ID "standalone-svm10-v7-candidate-20261130"
+#endif
 #else
 #define SMART_COFFEE_BUILD_ID "standalone-svm30-v7-20261130"
 #endif

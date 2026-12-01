@@ -1,5 +1,31 @@
 # Catatan perubahan proyek
 
+## 1 Desember 2026 — model MQ8 SVM10 dan firmware kandidat terisolasi
+
+- Training SVM10 baru dengan **TGS822, TGS2602,
+  TGS816, MQ8** menggunakan 30 fitur dari
+  10 siklus (5 menit).
+- 156 rekaman train A+B digabungkan dengan
+  23 rekaman ZIP MING; total **179 rekaman**.
+- Parameter hasil CV train A+B: **C=0,3,
+  gamma=0,03**, **155 support vectors**
+  [Dark 48, Light 48, Medium 59].
+- Balanced accuracy CV **62,61%**, accuracy
+  diagnosa C historis **41,67%**. Tidak ada
+  peningkatan dibanding SVM10 3-sensor tanpa MQ8.
+- Flag opt-in `SMART_COFFEE_SVM10_MQ8_RETRAINED=1`
+  memilih model privat baru; build lama default
+  tetap memakai header dan penguncian 125 SV lama.
+- Native prediction parity **251/251**;
+  raw CSV MING ke fitur C++ ke SVM **23/23**.
+- Build PlatformIO AVR sukses, Flash **54.452 B**
+  dan SRAM statis **4.237 B**; stack belum
+  diuji di hardware.
+- Citra eksperimen dibekukan secara lokal
+  dengan SHA-256; **tidak ada upload COM3**.
+- Panduan build, backup, flash terawasi, rollback:
+  `docs/reports/2026-12-01_SVM10_MQ8_TRAIN_BUILD_FLASH_GUIDE.md`.
+
 ## 1 Desember 2026 — perbandingan 12 kandidat classifier E-Nose
 
 - Screening 10 siklus / 5 menit, 24 fitur dari

@@ -2,7 +2,13 @@
 
 #if defined(ENABLE_AVR_SVM30) && ENABLE_AVR_SVM30
 
+#if defined(SMART_COFFEE_SVM10_MQ8_RETRAINED) && SMART_COFFEE_SVM10_MQ8_RETRAINED
+// Explicit opt-in experimental 10-cycle model trained with MQ8. The legacy
+// model/header is unchanged and remains default for existing builds.
+#include "../private/svm10_mq8_20261201/embedded_svm10_mq8_model.h"
+#else
 #include "../private/embedded_svm30_model.h"  // private, SHA-pinned, NOT Git
+#endif
 #include <math.h>
 
 namespace EmbeddedSvm30 {
@@ -22,10 +28,21 @@ static uint8_t flashByte(const uint8_t *p) { return *p; }
 
 RoastClass Classifier::predict(const float raw[kNumFeatures],
                                uint8_t *minVoteMargin, float pairScores[3]) {
+#if defined(SMART_COFFEE_SVM10_MQ8_RETRAINED) && SMART_COFFEE_SVM10_MQ8_RETRAINED
+  // A new model does not have the historical hard-coded 125 SV / 44,34,47
+  // class layout. Fail closed if parameters have changed unexpectedly.
+  static_assert(M::kFeatures == 30, "MQ8 model feature contract changed");
+  static_assert(M::kSV == 155, "MQ8 retrained support-vector count changed");
+  if (!raw || M::kFeatures != kNumFeatures ||
+      flashByte(&M::kNSupport[0]) != 48 ||
+      flashByte(&M::kNSupport[1]) != 48 ||
+      flashByte(&M::kNSupport[2]) != 59) return INVALID;
+#else
   if (!raw || M::kFeatures != kNumFeatures || M::kSV != 125 ||
       flashByte(&M::kNSupport[0]) != 44 ||
       flashByte(&M::kNSupport[1]) != 34 ||
       flashByte(&M::kNSupport[2]) != 47) return INVALID;
+#endif
 
   float scaled[kNumFeatures];
   for (uint8_t i = 0; i < kNumFeatures; ++i) {
@@ -37,9 +54,10 @@ RoastClass Classifier::predict(const float raw[kNumFeatures],
     if (!isfinite(scaled[i]) || fabsf(scaled[i]) > 1000000.0f) return INVALID;
   }
 
-  // Precompute one RBF value per support vector (125 kernel evaluations).
-  // 125 x 4 = 500 bytes stack, NOT a 15KB SRAM copy of support vectors.
-  float kernel[125];
+  // One RBF value per support vector (125 legacy, 155 MQ8 candidate).
+  // Store only this float32 scratch array on SRAM stack: 4*kSV bytes.
+  // Support vectors / coefficient tables remain in PROGMEM.
+  float kernel[M::kSV];
   for (uint8_t sv = 0; sv < M::kSV; ++sv) {
     float squared = 0.0f;
     const uint16_t base = static_cast<uint16_t>(sv) * kNumFeatures;
