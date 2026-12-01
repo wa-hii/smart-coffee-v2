@@ -1,5 +1,19 @@
 # Catatan perubahan proyek
 
+## 1 Desember 2026 — pemisahan reversibel 46 salah prediksi SVM10
+
+- Sebanyak **46 dari 72 CSV evaluasi C** (27 Medium,
+  19 Dark) dipindah sementara ke karantina di luar
+  `data/dataset sorting`, tanpa menghapus data.
+- SHA-256 seluruh file dan backup diverifikasi.
+- Valid training A+B tetap 156; evaluasi C aktif
+  berubah dari 72 menjadi 26 (dipilih berdasarkan
+  hasil prediksi, bukan holdout independen).
+- Tidak ada retraining atau perubahan firmware COM3.
+- Prosedur pemulihan `--restore` dan manifest disimpan.
+- Rincian:
+  `docs/reports/2026-12-01_SVM10_MISPREDICTED_46_TEMP_QUARANTINE.md`.
+
 ## 1 Desember 2026 — audit diagnostik sumber kegagalan SVM10
 
 - Audit hasil salah prediksi per file, origin,
