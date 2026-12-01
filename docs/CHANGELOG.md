@@ -1,5 +1,28 @@
 # Catatan perubahan proyek
 
+## 1 Desember 2026 — eksperimen menghilangkan 6 fitur MQ8
+
+- SVM dan Random Forest dibandingkan pada fitur
+  10 siklus pertama dari dataset yang sama:
+  156 train A+B dan 72 diagnostic C lengkap
+  (termasuk 46 file karantina).
+- Tanpa MQ8: 24 fitur dari 3 sensor TGS822,
+  TGS2602, dan TGS816. Perangkat punya
+  10 kanal tetapi pipeline 30 fitur hanya
+  menggunakan 4 sensor sejak awal.
+- SVM baru C=0.3 gamma=0.03: macro-F1 CV
+  **67,45%**; diagnostic accuracy **45,83%**
+  (dibandingkan 36,11% dengan MQ8).
+- RF baru 48 pohon depth=4: macro-F1 CV
+  **66,43%**, diagnostic accuracy **36,11%**
+  (dibandingkan 37,50% dengan MQ8).
+- Hasil C bukan evaluasi independen baru;
+  jangan mempromosikan model berdasarkan angka ini.
+- Model dan manifest disimpan privat; firmware COM3
+  tetap menggunakan model sebelumnya.
+- Rincian:
+  `docs/reports/2026-12-01_SVM10_MQ8_ABLATION_EXPERIMENT.md`.
+
 ## 1 Desember 2026 — pemisahan reversibel 46 salah prediksi SVM10
 
 - Sebanyak **46 dari 72 CSV evaluasi C** (27 Medium,
