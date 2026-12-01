@@ -1,5 +1,33 @@
 # Catatan perubahan proyek
 
+## 1 Desember 2026 — sumber training tambahan ZIP MING 25–26 Nov
+
+- Audit menyeluruh file unggahan `data 20261127cek.zip`
+  (SHA-256: `91da2f718ce15a32c9b2551bea047243d8be27b5ab7a7b71b5abd5f82d5616a6`);
+  **23 CSV lengkap** = 9 Light + 14 Medium;
+  0 Dark, tiga batch Medium punya dua sesi.
+- Fitur native C++ 10/30 siklus diekstrak
+  untuk semua rekaman baru dan diintegrasikan
+  dengan 156 training lama A+B:
+  **179 rekaman tiga kelas** (Dark 59,
+  Light 61, Medium 59). Batch ulang dibobot
+  agar bobot per identitas label–batch tetap 1.
+- Retraining offline **SVM dan RF** pada 10
+  dan 30 siklus memakai tiga sensor
+  (TGS822, TGS2602, TGS816) tanpa MQ8.
+- Dibandingkan pada 156 sample OOF yang
+  sama dalam CV leave-one-origin-out:
+  SVM10 balanced accuracy 67,29% → 65,00%,
+  SVM30 68,48% → 66,12%;
+  RF10 66,56% → 59,45%;
+  RF30 63,02% → 59,80%.
+- Tidak ada promosi ke firmware:
+  ZIP disimpan privat sebagai referensi training,
+  model joblib dan manifest lengkap tersedia;
+  COM3 tidak di-flash, data mentah utuh.
+- Rincian:
+  `docs/reports/2026-12-01_TRAIN_WITH_USER_MING_20261127_ZIP.md`.
+
 ## 1 Desember 2026 — studi 3 sensor, 10 versus 30 siklus
 
 - 228 CSV asli (900 sampel per file) diverifikasi dengan SHA256.
