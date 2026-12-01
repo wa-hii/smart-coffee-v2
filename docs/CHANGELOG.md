@@ -1,5 +1,25 @@
 # Catatan perubahan proyek
 
+## 1 Desember 2026 — studi 3 sensor, 10 versus 30 siklus
+
+- 228 CSV asli (900 sampel per file) diverifikasi dengan SHA256.
+  Ekstraksi 30 siklus menggunakan C++ native yang sama
+  dengan embedded dan tetap memakai 24 fitur
+  dari TGS822, TGS2602, TGS816.
+- Training A+B 156 file, diagnostic C 72 file lengkap
+  termasuk 46 rekaman karantina.
+- SVM tanpa MQ8: accuracy diagnostik 10 siklus
+  **45,83%** menjadi 30 siklus **48,61%**;
+  balanced accuracy **55,17%** menjadi **57,47%**.
+- RF tanpa MQ8: accuracy diagnostik 10 siklus
+  **36,11%** menjadi 30 siklus **37,50%**.
+- Kenaikan SVM kecil dibandingkan
+  peningkatan durasi 5 menit menjadi 15 menit.
+- Model 30 siklus disimpan privat;
+  firmware COM3 tetap menggunakan 10 siklus.
+- Laporan:
+  `docs/reports/2026-12-01_SVM_RF_3_SENSOR_10_VS_30_CYCLE_BENCHMARK.md`.
+
 ## 1 Desember 2026 — eksperimen menghilangkan 6 fitur MQ8
 
 - SVM dan Random Forest dibandingkan pada fitur
