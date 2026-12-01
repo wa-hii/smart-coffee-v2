@@ -37,3 +37,6 @@ results/hmi-repair-backup-*/
 # vectors, binary models, local firmware image, and device backups stay local.
 # Source code and human-readable method report may be committed separately.
 private/svm10_mq8_20261201/
+
+# Three-sensor no-MQ8 model and compiled HEX are local/private too.
+private/svm10_3sensor_20261201/

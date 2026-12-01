@@ -2,7 +2,14 @@
 
 #if defined(ENABLE_AVR_SVM30) && ENABLE_AVR_SVM30
 
+#if defined(SMART_COFFEE_SVM10_3S_RETRAINED) && SMART_COFFEE_SVM10_3S_RETRAINED
 #if defined(SMART_COFFEE_SVM10_MQ8_RETRAINED) && SMART_COFFEE_SVM10_MQ8_RETRAINED
+#error "Only one SVM10 experimental model may be selected"
+#endif
+// Feature extractor produces 30 features, but the SVM explicitly consumes
+// only 24 mapped indices: TGS822, TGS2602 and TGS816. MQ8 is not an AI input.
+#include "../private/svm10_3sensor_20261201/embedded_svm10_3sensor_model.h"
+#elif defined(SMART_COFFEE_SVM10_MQ8_RETRAINED) && SMART_COFFEE_SVM10_MQ8_RETRAINED
 // Explicit opt-in experimental 10-cycle model trained with MQ8. The legacy
 // model/header is unchanged and remains default for existing builds.
 #include "../private/svm10_mq8_20261201/embedded_svm10_mq8_model.h"
@@ -28,7 +35,13 @@ static uint8_t flashByte(const uint8_t *p) { return *p; }
 
 RoastClass Classifier::predict(const float raw[kNumFeatures],
                                uint8_t *minVoteMargin, float pairScores[3]) {
-#if defined(SMART_COFFEE_SVM10_MQ8_RETRAINED) && SMART_COFFEE_SVM10_MQ8_RETRAINED
+#if defined(SMART_COFFEE_SVM10_3S_RETRAINED) && SMART_COFFEE_SVM10_3S_RETRAINED
+  static_assert(M::kFeatures == 24, "3-sensor model must have 24 features");
+  static_assert(M::kSV == 154, "3-sensor model must have 154 SV");
+  if (!raw || flashByte(&M::kNSupport[0]) != 48 ||
+      flashByte(&M::kNSupport[1]) != 47 ||
+      flashByte(&M::kNSupport[2]) != 59) return INVALID;
+#elif defined(SMART_COFFEE_SVM10_MQ8_RETRAINED) && SMART_COFFEE_SVM10_MQ8_RETRAINED
   // A new model does not have the historical hard-coded 125 SV / 44,34,47
   // class layout. Fail closed if parameters have changed unexpectedly.
   static_assert(M::kFeatures == 30, "MQ8 model feature contract changed");
@@ -44,24 +57,33 @@ RoastClass Classifier::predict(const float raw[kNumFeatures],
       flashByte(&M::kNSupport[2]) != 47) return INVALID;
 #endif
 
-  float scaled[kNumFeatures];
-  for (uint8_t i = 0; i < kNumFeatures; ++i) {
-    if (!isfinite(raw[i])) return INVALID;
+  // For the 24-feature candidate, index mapping is read from PROGMEM and
+  // explicitly EXCLUDES all six MQ8 features. Other profiles retain identity
+  // mapping of the existing 30-dimensional extractor.
+  float scaled[M::kFeatures];
+  for (uint8_t i = 0; i < M::kFeatures; ++i) {
+    uint8_t sourceIndex = i;
+#if defined(SMART_COFFEE_SVM10_3S_RETRAINED) && SMART_COFFEE_SVM10_3S_RETRAINED
+    sourceIndex = flashByte(&M::kFeatureIndices[i]);
+    if (sourceIndex >= kNumFeatures) return INVALID;
+#endif
+    const float input = raw[sourceIndex];
+    if (!isfinite(input)) return INVALID;
     const float scale = flashFloat(&M::kScale[i]);
     const float mean = flashFloat(&M::kMean[i]);
     if (!isfinite(scale) || scale <= 0.0f || !isfinite(mean)) return INVALID;
-    scaled[i] = (raw[i] - mean) / scale;
+    scaled[i] = (input - mean) / scale;
     if (!isfinite(scaled[i]) || fabsf(scaled[i]) > 1000000.0f) return INVALID;
   }
 
-  // One RBF value per support vector (125 legacy, 155 MQ8 candidate).
+  // One RBF value per support vector (125 legacy, 155 MQ8, 154 no-MQ8).
   // Store only this float32 scratch array on SRAM stack: 4*kSV bytes.
   // Support vectors / coefficient tables remain in PROGMEM.
   float kernel[M::kSV];
   for (uint8_t sv = 0; sv < M::kSV; ++sv) {
     float squared = 0.0f;
-    const uint16_t base = static_cast<uint16_t>(sv) * kNumFeatures;
-    for (uint8_t f = 0; f < kNumFeatures; ++f) {
+    const uint16_t base = static_cast<uint16_t>(sv) * M::kFeatures;
+    for (uint8_t f = 0; f < M::kFeatures; ++f) {
       const float d = scaled[f] - flashFloat(&M::kSVectors[base + f]);
       squared += d * d;
     }

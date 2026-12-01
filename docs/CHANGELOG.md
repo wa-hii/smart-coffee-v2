@@ -1,5 +1,27 @@
 # Catatan perubahan proyek
 
+## 1 Desember 2026 — SVM10 kembali 3 sensor tanpa MQ8
+
+- Mengembalikan kandidat AI menjadi SVM10 24 fitur
+  dari **TGS822, TGS2602, TGS816** saja;
+  semua **6 fitur MQ8** tidak menjadi input model.
+- Memakai model 179 rekaman lama yang telah dilatih
+  dan validasi, SVM RBF C=0,3 gamma=0,03,
+  **154 support vectors** ([48,47,59]).
+- Header AVR privat baru memetakan 24 dari 30 indeks
+  ekstraksi, mengecualikan MQ8 secara eksplisit.
+- Native parity 251/251; mengganti semua
+  nilai MQ8 dengan nol atau nilai ekstrem tidak
+  mengubah prediksi ataupun pairwise scores.
+  Raw CSV MING → C++ fitur → AI 23/23 sesuai Python.
+- **Build AVR sukses** dengan Flash **50.664 B**,
+  SRAM statis **4.237 B**; hasil HEX
+  diberi SHA-256 dan disimpan di private build-only release.
+- **Tidak flash COM3**; port belum terdeteksi.
+  Panduan preflight, backup, build, upload, dan
+  rollback tersedia di
+  `docs/reports/2026-12-01_SVM10_3_SENSOR_NO_MQ8_BUILD_AND_FLASH_GUIDE.md`.
+
 ## 1 Desember 2026 — model MQ8 SVM10 dan firmware kandidat terisolasi
 
 - Training SVM10 baru dengan **TGS822, TGS2602,
