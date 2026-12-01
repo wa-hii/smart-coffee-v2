@@ -5,7 +5,7 @@
 **Status:** Model tanpa MQ8 telah dipilih dari model training 179 data
 yang sudah tersedia, diekspor ke C++, diuji paritas native, dan
 berhasil di-*build* menjadi citra HEX untuk ATmega2560.
-**Belum ada flashing ke COM3 dan belum lolos uji performa fisik.**
+**Belum ada flashing ke COM4 dan belum lolos uji performa fisik.**
 
 ## 1. Arsitektur dan parameter
 
@@ -148,9 +148,9 @@ Verifikasi skema fitur dan model di komputer:
 
 `python scripts/test_svm10_3sensor_no_mq8_parity_20261201.py`
 
-**Perintah build dan test tidak menggunakan COM3**.
+**Perintah build dan test tidak menggunakan COM4**.
 
-## 6. PowerShell — pemeriksaan COM3 dan firmware lama
+## 6. PowerShell — pemeriksaan COM4 dan firmware lama
 
 **Sebelum mencoba flash**, hubungkan USB-FTDI
 ke alat secara aman dan pastikan pompa/valve
@@ -161,11 +161,12 @@ Lihat identitas port:
 
 `python -m serial.tools.list_ports -v`
 
-Dalam riwayat alat ini, target COM3 sebelumnya
-memiliki USB VID:PID **0403:6001**
-dan nomor seri FTDI **A10KN6X9A**.
-**Jangan anggap COM3 identitas permanen**;
-verifikasi USB serial sesungguhnya setiap kali.
+Pemeriksaan terbaru menunjukkan FTDI **COM4**,
+VID:PID **0403:6001**, nomor seri **A10KMZQJA**.
+Adapter COM3 sebelumnya bernomor seri **A10KN6X9A**,
+berbeda dari COM4 saat ini. Pastikan secara fisik
+COM4 terhubung ke ATmega2560 target sebelum mencoba akses.
+Jangan mengandalkan nomor COM saja; periksa setiap kali.
 Jika port tidak terlihat atau berbeda, hentikan.
 
 AVRDUDE yang sudah diinstal bersama PlatformIO:
@@ -176,7 +177,7 @@ AVRDUDE yang sudah diinstal bersama PlatformIO:
 
 Periksa signature MCU tanpa menulis program:
 
-`& $avrdude -C $cfg -p m2560 -c wiring -P COM3 -b 115200 -n -v`
+`& $avrdude -C $cfg -p m2560 -c wiring -P COM4 -b 115200 -n -v`
 
 Signature ATmega2560 yang diharapkan adalah
 **`0x1e9801`**. Tidak sesuai → hentikan.
@@ -199,11 +200,11 @@ Jangan lanjut jika salah satu pembacaan gagal.
 
 Pembacaan pertama (tanpa flash):
 
-`& $avrdude -C $cfg -p m2560 -c wiring -P COM3 -b 115200 -n -U ("flash:r:{0}:r" -f $flash1) -U ("eeprom:r:{0}:r" -f $eep1)`
+`& $avrdude -C $cfg -p m2560 -c wiring -P COM4 -b 115200 -n -U ("flash:r:{0}:r" -f $flash1) -U ("eeprom:r:{0}:r" -f $eep1)`
 
 Pembacaan kedua:
 
-`& $avrdude -C $cfg -p m2560 -c wiring -P COM3 -b 115200 -n -U ("flash:r:{0}:r" -f $flash2) -U ("eeprom:r:{0}:r" -f $eep2)`
+`& $avrdude -C $cfg -p m2560 -c wiring -P COM4 -b 115200 -n -U ("flash:r:{0}:r" -f $flash2) -U ("eeprom:r:{0}:r" -f $eep2)`
 
 Bandingkan checksum:
 
@@ -237,7 +238,7 @@ sudah terverifikasi, backup lengkap, sumber daya aman,
 uji AVR stack sudah memadai, dan sampel referensi
 roasting siap diuji secara terawasi.
 
-`pio run -c scripts/platformio_svm10_3sensor_no_mq8.ini -e svm10_3sensor_no_mq8 -t upload --upload-port COM3`
+`pio run -c scripts/platformio_svm10_3sensor_no_mq8.ini -e svm10_3sensor_no_mq8 -t upload --upload-port COM4`
 
 Ini adalah perintah untuk profil **24 fitur tanpa MQ8**,
 bukan profil lama dan bukan profil MQ8.
@@ -255,7 +256,7 @@ terikat ke firmware/HEX lama.
 
 Buka monitor serial:
 
-`pio device monitor -p COM3 -b 115200`
+`pio device monitor -p COM4 -b 115200`
 
 Periksa:
 
@@ -298,7 +299,7 @@ paritas prediksi, 251/251 invariansi MQ8 ekstrem,
 23/23 end-to-end CSV, dan HEX versi tetap
 dengan checksum.
 
-**Belum:** koneksi COM3, signature MCU, backup fisik,
+**Belum:** konfirmasi identitas fisik board di COM4, signature MCU, backup fisik,
 upload firmware ke ATmega2560, tes RAM/stack
 fisik, dan validasi model pada data kopi
 independen.

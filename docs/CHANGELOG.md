@@ -1,5 +1,17 @@
 # Catatan perubahan proyek
 
+## 1 Desember 2026 — port SVM10 tiga sensor menjadi COM4
+
+- Konfigurasi PlatformIO khusus `svm10_3sensor_no_mq8`
+  memakai `upload_port=COM4`, `monitor_port=COM4`,
+  dan `monitor_speed=115200`.
+- FTDI USB saat pemeriksaan terdeteksi pada COM4
+  (VID:PID 0403:6001, serial A10KMZQJA).
+  Nomor serial berbeda dari adapter COM3 sebelumnya;
+  identitas board target perlu diverifikasi sebelum flash.
+- Panduan signature, backup, upload, dan serial monitor
+  sudah disesuaikan ke COM4; tidak ada flashing.
+
 ## 1 Desember 2026 — SVM10 kembali 3 sensor tanpa MQ8
 
 - Mengembalikan kandidat AI menjadi SVM10 24 fitur
