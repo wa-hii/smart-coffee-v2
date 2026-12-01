@@ -1,5 +1,24 @@
 # Catatan perubahan proyek
 
+## 1 Desember 2026 — retraining SVM10 pada dataset terbaru
+
+- Audit read-only 232 file kept setelah relabel
+  M-TEM menjadi D-TEM; **228 valid**, 4 incomplete.
+- Fitur 10 siklus pertama: **30 fitur** dari
+  accumulator C++ embedded; 156 training A+B,
+  72 evaluasi C yang tidak dipakai memilih parameter.
+- Grid 8 konfigurasi SVM RBF dipilih hanya
+  dengan CV leave-one-origin-out pada A+B;
+  model terpilih C=3, gamma=0.03, 108 SV.
+- Balanced accuracy CV train **66,23%**;
+  evaluasi C **47,13%** (accuracy **36,11%**,
+  Medium recall **6,90%**).
+- **Model baru ditolak untuk deployment**.
+  Model, header, dan prediksi disimpan privat.
+- SVM10 yang sudah terpasang pada COM3
+  **tidak di-flash atau diubah**.
+- Laporan: `docs/reports/2026-12-01_SVM10_RETRAIN_AFTER_M_TEM_TO_D_TEM.md`.
+
 ## 30 November 2026 — COM3 SVM10 preflight/backup PASS, flash belum dilakukan
 
 - Target COM3 `A10KN6X9A` terverifikasi,
