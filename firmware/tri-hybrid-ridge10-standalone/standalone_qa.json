@@ -1,0 +1,7 @@
+{
+  "native_match": 115,
+  "max_score_error": 3.098016704441986e-05,
+  "incomplete_stream_rejected": true,
+  "source_contract_checks": "PASS",
+  "physical_validation": "NOT_RUN"
+}

@@ -1,0 +1,9 @@
+.pio/
+__pycache__/
+*.pyc
+*.exe
+*.o
+*.elf
+*.hex
+*.bin
+deployment/

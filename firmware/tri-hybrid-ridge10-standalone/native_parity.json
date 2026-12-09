@@ -1,0 +1,698 @@
+{
+  "n": 115,
+  "match": 115,
+  "max_score_error": 3.098016704441986e-05,
+  "training_fit_correct": 80,
+  "rows": [
+    {
+      "i": 0,
+      "pred": "D",
+      "actual": "D",
+      "max_score_error": 9.104217898459055e-07
+    },
+    {
+      "i": 1,
+      "pred": "D",
+      "actual": "D",
+      "max_score_error": 6.5091130830793875e-06
+    },
+    {
+      "i": 2,
+      "pred": "D",
+      "actual": "M",
+      "max_score_error": 2.7547318765530626e-06
+    },
+    {
+      "i": 3,
+      "pred": "M",
+      "actual": "M",
+      "max_score_error": 5.003250410251514e-06
+    },
+    {
+      "i": 4,
+      "pred": "M",
+      "actual": "M",
+      "max_score_error": 3.1752572576260185e-06
+    },
+    {
+      "i": 5,
+      "pred": "L",
+      "actual": "L",
+      "max_score_error": 2.3568089480008325e-07
+    },
+    {
+      "i": 6,
+      "pred": "L",
+      "actual": "L",
+      "max_score_error": 6.931513161223535e-07
+    },
+    {
+      "i": 7,
+      "pred": "L",
+      "actual": "L",
+      "max_score_error": 3.908216577072632e-06
+    },
+    {
+      "i": 8,
+      "pred": "M",
+      "actual": "M",
+      "max_score_error": 2.4695184560885597e-06
+    },
+    {
+      "i": 9,
+      "pred": "D",
+      "actual": "D",
+      "max_score_error": 4.108672188474216e-06
+    },
+    {
+      "i": 10,
+      "pred": "L",
+      "actual": "L",
+      "max_score_error": 1.5223201794145602e-06
+    },
+    {
+      "i": 11,
+      "pred": "L",
+      "actual": "L",
+      "max_score_error": 1.0193622213550135e-06
+    },
+    {
+      "i": 12,
+      "pred": "L",
+      "actual": "L",
+      "max_score_error": 1.443699382058794e-05
+    },
+    {
+      "i": 13,
+      "pred": "D",
+      "actual": "D",
+      "max_score_error": 2.20134328390853e-06
+    },
+    {
+      "i": 14,
+      "pred": "D",
+      "actual": "D",
+      "max_score_error": 4.0062228981452286e-07
+    },
+    {
+      "i": 15,
+      "pred": "D",
+      "actual": "D",
+      "max_score_error": 2.7787984486771222e-06
+    },
+    {
+      "i": 16,
+      "pred": "M",
+      "actual": "D",
+      "max_score_error": 6.983269021793026e-06
+    },
+    {
+      "i": 17,
+      "pred": "M",
+      "actual": "D",
+      "max_score_error": 2.4378378851080962e-05
+    },
+    {
+      "i": 18,
+      "pred": "M",
+      "actual": "D",
+      "max_score_error": 5.588842777286274e-07
+    },
+    {
+      "i": 19,
+      "pred": "L",
+      "actual": "D",
+      "max_score_error": 1.1791656822385255e-05
+    },
+    {
+      "i": 20,
+      "pred": "M",
+      "actual": "D",
+      "max_score_error": 1.8979253006423669e-06
+    },
+    {
+      "i": 21,
+      "pred": "L",
+      "actual": "D",
+      "max_score_error": 3.098016704441986e-05
+    },
+    {
+      "i": 22,
+      "pred": "M",
+      "actual": "D",
+      "max_score_error": 3.852464369735742e-07
+    },
+    {
+      "i": 23,
+      "pred": "M",
+      "actual": "D",
+      "max_score_error": 8.323562309314747e-06
+    },
+    {
+      "i": 24,
+      "pred": "D",
+      "actual": "D",
+      "max_score_error": 3.959986388801795e-08
+    },
+    {
+      "i": 25,
+      "pred": "D",
+      "actual": "D",
+      "max_score_error": 2.1961627799660377e-07
+    },
+    {
+      "i": 26,
+      "pred": "D",
+      "actual": "D",
+      "max_score_error": 6.042557671413762e-07
+    },
+    {
+      "i": 27,
+      "pred": "L",
+      "actual": "L",
+      "max_score_error": 1.703520518564483e-06
+    },
+    {
+      "i": 28,
+      "pred": "L",
+      "actual": "L",
+      "max_score_error": 1.0222862133840716e-05
+    },
+    {
+      "i": 29,
+      "pred": "L",
+      "actual": "L",
+      "max_score_error": 8.797286859957287e-06
+    },
+    {
+      "i": 30,
+      "pred": "M",
+      "actual": "M",
+      "max_score_error": 6.927938497269803e-06
+    },
+    {
+      "i": 31,
+      "pred": "M",
+      "actual": "M",
+      "max_score_error": 3.61473231615117e-06
+    },
+    {
+      "i": 32,
+      "pred": "D",
+      "actual": "M",
+      "max_score_error": 6.846007644778496e-06
+    },
+    {
+      "i": 33,
+      "pred": "L",
+      "actual": "M",
+      "max_score_error": 2.558563757304455e-06
+    },
+    {
+      "i": 34,
+      "pred": "L",
+      "actual": "M",
+      "max_score_error": 1.8741563524105054e-05
+    },
+    {
+      "i": 35,
+      "pred": "L",
+      "actual": "M",
+      "max_score_error": 2.072901691851925e-05
+    },
+    {
+      "i": 36,
+      "pred": "L",
+      "actual": "M",
+      "max_score_error": 5.346204561017254e-06
+    },
+    {
+      "i": 37,
+      "pred": "L",
+      "actual": "M",
+      "max_score_error": 6.125019650804475e-06
+    },
+    {
+      "i": 38,
+      "pred": "L",
+      "actual": "M",
+      "max_score_error": 2.0059257849397438e-05
+    },
+    {
+      "i": 39,
+      "pred": "L",
+      "actual": "M",
+      "max_score_error": 3.091042436903502e-05
+    },
+    {
+      "i": 40,
+      "pred": "L",
+      "actual": "M",
+      "max_score_error": 1.8573640993557738e-06
+    },
+    {
+      "i": 41,
+      "pred": "L",
+      "actual": "M",
+      "max_score_error": 1.2632850190874567e-05
+    },
+    {
+      "i": 42,
+      "pred": "M",
+      "actual": "M",
+      "max_score_error": 6.7166239570704e-06
+    },
+    {
+      "i": 43,
+      "pred": "L",
+      "actual": "M",
+      "max_score_error": 9.010846956702956e-06
+    },
+    {
+      "i": 44,
+      "pred": "M",
+      "actual": "M",
+      "max_score_error": 1.925966238075505e-06
+    },
+    {
+      "i": 45,
+      "pred": "L",
+      "actual": "M",
+      "max_score_error": 1.8429785037743507e-05
+    },
+    {
+      "i": 46,
+      "pred": "M",
+      "actual": "M",
+      "max_score_error": 2.4957034861272653e-05
+    },
+    {
+      "i": 47,
+      "pred": "L",
+      "actual": "L",
+      "max_score_error": 5.473486569013142e-06
+    },
+    {
+      "i": 48,
+      "pred": "L",
+      "actual": "L",
+      "max_score_error": 2.221486920243876e-06
+    },
+    {
+      "i": 49,
+      "pred": "M",
+      "actual": "L",
+      "max_score_error": 1.91459737602373e-05
+    },
+    {
+      "i": 50,
+      "pred": "M",
+      "actual": "L",
+      "max_score_error": 1.6081979357651655e-06
+    },
+    {
+      "i": 51,
+      "pred": "L",
+      "actual": "L",
+      "max_score_error": 8.980426074611803e-06
+    },
+    {
+      "i": 52,
+      "pred": "D",
+      "actual": "L",
+      "max_score_error": 1.6152065014374273e-06
+    },
+    {
+      "i": 53,
+      "pred": "L",
+      "actual": "L",
+      "max_score_error": 6.516153024826998e-06
+    },
+    {
+      "i": 54,
+      "pred": "L",
+      "actual": "L",
+      "max_score_error": 1.9859325171844855e-06
+    },
+    {
+      "i": 55,
+      "pred": "M",
+      "actual": "L",
+      "max_score_error": 1.0764497224702296e-06
+    },
+    {
+      "i": 56,
+      "pred": "D",
+      "actual": "D",
+      "max_score_error": 5.728934008852882e-07
+    },
+    {
+      "i": 57,
+      "pred": "D",
+      "actual": "D",
+      "max_score_error": 1.834395235067454e-05
+    },
+    {
+      "i": 58,
+      "pred": "M",
+      "actual": "D",
+      "max_score_error": 2.366915850648965e-05
+    },
+    {
+      "i": 59,
+      "pred": "M",
+      "actual": "D",
+      "max_score_error": 5.790111506254192e-06
+    },
+    {
+      "i": 60,
+      "pred": "M",
+      "actual": "D",
+      "max_score_error": 7.2574515460055444e-06
+    },
+    {
+      "i": 61,
+      "pred": "D",
+      "actual": "L",
+      "max_score_error": 7.86488911727612e-06
+    },
+    {
+      "i": 62,
+      "pred": "L",
+      "actual": "L",
+      "max_score_error": 8.128346849350931e-07
+    },
+    {
+      "i": 63,
+      "pred": "L",
+      "actual": "L",
+      "max_score_error": 3.1618212287254366e-06
+    },
+    {
+      "i": 64,
+      "pred": "L",
+      "actual": "L",
+      "max_score_error": 6.748645920044011e-06
+    },
+    {
+      "i": 65,
+      "pred": "M",
+      "actual": "L",
+      "max_score_error": 3.098047361982381e-06
+    },
+    {
+      "i": 66,
+      "pred": "M",
+      "actual": "L",
+      "max_score_error": 1.9844333454976937e-05
+    },
+    {
+      "i": 67,
+      "pred": "M",
+      "actual": "L",
+      "max_score_error": 2.057196371016423e-06
+    },
+    {
+      "i": 68,
+      "pred": "L",
+      "actual": "L",
+      "max_score_error": 5.538642008362515e-07
+    },
+    {
+      "i": 69,
+      "pred": "M",
+      "actual": "L",
+      "max_score_error": 8.00397366645944e-06
+    },
+    {
+      "i": 70,
+      "pred": "M",
+      "actual": "M",
+      "max_score_error": 7.639363329842164e-07
+    },
+    {
+      "i": 71,
+      "pred": "M",
+      "actual": "M",
+      "max_score_error": 6.004196929365602e-06
+    },
+    {
+      "i": 72,
+      "pred": "M",
+      "actual": "M",
+      "max_score_error": 4.251710893354854e-07
+    },
+    {
+      "i": 73,
+      "pred": "M",
+      "actual": "M",
+      "max_score_error": 3.492720813735861e-06
+    },
+    {
+      "i": 74,
+      "pred": "D",
+      "actual": "M",
+      "max_score_error": 6.712870021130524e-06
+    },
+    {
+      "i": 75,
+      "pred": "M",
+      "actual": "M",
+      "max_score_error": 2.7886797159815124e-06
+    },
+    {
+      "i": 76,
+      "pred": "M",
+      "actual": "M",
+      "max_score_error": 1.304445055749781e-06
+    },
+    {
+      "i": 77,
+      "pred": "M",
+      "actual": "M",
+      "max_score_error": 2.0465005482472876e-06
+    },
+    {
+      "i": 78,
+      "pred": "M",
+      "actual": "M",
+      "max_score_error": 1.6386301454951457e-05
+    },
+    {
+      "i": 79,
+      "pred": "D",
+      "actual": "D",
+      "max_score_error": 1.0719267439784907e-06
+    },
+    {
+      "i": 80,
+      "pred": "D",
+      "actual": "D",
+      "max_score_error": 7.167277758790558e-07
+    },
+    {
+      "i": 81,
+      "pred": "D",
+      "actual": "D",
+      "max_score_error": 1.493227824167498e-07
+    },
+    {
+      "i": 82,
+      "pred": "D",
+      "actual": "D",
+      "max_score_error": 3.9162487402988333e-07
+    },
+    {
+      "i": 83,
+      "pred": "D",
+      "actual": "D",
+      "max_score_error": 6.290638907280321e-07
+    },
+    {
+      "i": 84,
+      "pred": "D",
+      "actual": "D",
+      "max_score_error": 6.572984472708043e-06
+    },
+    {
+      "i": 85,
+      "pred": "D",
+      "actual": "D",
+      "max_score_error": 2.181857134353482e-06
+    },
+    {
+      "i": 86,
+      "pred": "D",
+      "actual": "D",
+      "max_score_error": 1.4259134099026127e-06
+    },
+    {
+      "i": 87,
+      "pred": "D",
+      "actual": "D",
+      "max_score_error": 1.0751648362727906e-06
+    },
+    {
+      "i": 88,
+      "pred": "L",
+      "actual": "L",
+      "max_score_error": 8.835825262412667e-06
+    },
+    {
+      "i": 89,
+      "pred": "L",
+      "actual": "L",
+      "max_score_error": 1.6018191386496516e-06
+    },
+    {
+      "i": 90,
+      "pred": "L",
+      "actual": "L",
+      "max_score_error": 1.5135246112907286e-05
+    },
+    {
+      "i": 91,
+      "pred": "L",
+      "actual": "L",
+      "max_score_error": 1.1311188559681717e-06
+    },
+    {
+      "i": 92,
+      "pred": "M",
+      "actual": "L",
+      "max_score_error": 2.2276694082945525e-05
+    },
+    {
+      "i": 93,
+      "pred": "L",
+      "actual": "L",
+      "max_score_error": 6.701276424936342e-06
+    },
+    {
+      "i": 94,
+      "pred": "L",
+      "actual": "L",
+      "max_score_error": 5.108105950890618e-06
+    },
+    {
+      "i": 95,
+      "pred": "L",
+      "actual": "L",
+      "max_score_error": 7.108326734450721e-07
+    },
+    {
+      "i": 96,
+      "pred": "L",
+      "actual": "L",
+      "max_score_error": 5.457194208413618e-06
+    },
+    {
+      "i": 97,
+      "pred": "L",
+      "actual": "L",
+      "max_score_error": 3.201572213729076e-07
+    },
+    {
+      "i": 98,
+      "pred": "M",
+      "actual": "M",
+      "max_score_error": 2.1714217555701687e-06
+    },
+    {
+      "i": 99,
+      "pred": "M",
+      "actual": "M",
+      "max_score_error": 2.41429544915045e-07
+    },
+    {
+      "i": 100,
+      "pred": "M",
+      "actual": "M",
+      "max_score_error": 2.0230359731518432e-06
+    },
+    {
+      "i": 101,
+      "pred": "M",
+      "actual": "M",
+      "max_score_error": 7.11750414136153e-06
+    },
+    {
+      "i": 102,
+      "pred": "M",
+      "actual": "M",
+      "max_score_error": 1.260377082965003e-06
+    },
+    {
+      "i": 103,
+      "pred": "M",
+      "actual": "M",
+      "max_score_error": 5.603919278160396e-06
+    },
+    {
+      "i": 104,
+      "pred": "M",
+      "actual": "M",
+      "max_score_error": 4.345534498351178e-07
+    },
+    {
+      "i": 105,
+      "pred": "M",
+      "actual": "M",
+      "max_score_error": 2.3279249118934864e-06
+    },
+    {
+      "i": 106,
+      "pred": "M",
+      "actual": "M",
+      "max_score_error": 3.6294527868685478e-06
+    },
+    {
+      "i": 107,
+      "pred": "M",
+      "actual": "M",
+      "max_score_error": 2.5983724606382097e-06
+    },
+    {
+      "i": 108,
+      "pred": "L",
+      "actual": "L",
+      "max_score_error": 3.059159496832109e-06
+    },
+    {
+      "i": 109,
+      "pred": "L",
+      "actual": "L",
+      "max_score_error": 1.607503457345949e-06
+    },
+    {
+      "i": 110,
+      "pred": "M",
+      "actual": "M",
+      "max_score_error": 8.644545659467623e-06
+    },
+    {
+      "i": 111,
+      "pred": "M",
+      "actual": "M",
+      "max_score_error": 3.713646035588547e-06
+    },
+    {
+      "i": 112,
+      "pred": "M",
+      "actual": "M",
+      "max_score_error": 4.02709143498825e-06
+    },
+    {
+      "i": 113,
+      "pred": "D",
+      "actual": "D",
+      "max_score_error": 3.097214128167103e-06
+    },
+    {
+      "i": 114,
+      "pred": "D",
+      "actual": "D",
+      "max_score_error": 1.1602477977823433e-06
+    }
+  ]
+}
