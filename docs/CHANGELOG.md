@@ -1,5 +1,11 @@
 # Catatan perubahan proyek
 
+## 22 Desember 2026 — Panduan operasi 101 empat unit RoastSense
+
+- Tambah [panduan operator dan programmer](HOW_TO_101_OPERATE_ENOSE.md): inventaris empat serial FTDI, firmware terakhir yang tercatat, alur Take Data/AI Test, receiver Windows/Pi, backup dan flash, pemetaan wiring, troubleshooting serta checklist serah terima.
+- Bedakan profil SVM30 standalone (Take Data tidak tersedia) dari dua unit dengan Pi dan firmware AI 10 siklus; cantumkan checksum HEX bukti deployment. Branch/commit persis snapshot lokal PI-01 dan PI-02 belum terbukti; kedua Pi offline saat inspeksi.
+- Foto bagian dalam menunggu operator. Tidak ada perubahan firmware, model, data, konfigurasi Pi, atau kredensial; QA dokumentasi saja (tautan relatif dan pemeriksaan diff).
+
 ## 25 November 2026 — Pi5 pertama kini mendengarkan ATmega eks-COM3
 
 - Identifikasi FT232RL Pi A10KN6X9, symlink ttyUSB0 dan daya normal;
